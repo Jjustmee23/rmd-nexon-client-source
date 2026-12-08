@@ -1,0 +1,12 @@
+{
+  "public_key": "sHA8sNkEqcVwejRuly5RR0vmq9qsfgG1DA8GJyqG+Sg=",
+  "installer": "test installer bytes for the update vector",
+  "for_everyone": {
+    "manifest": "eyJwcm9kdWN0Ijoicm1kX25leG9uIiwidmVyc2lvbiI6IjkuMC4xIiwiZmlsZSI6InJtZG5leG9uLXNldHVwLTkuMC4xLm1zaSIsInNoYTI1NiI6ImY1MDVhOGNjNzlkMjg0MGNkM2EwMDY0NGE4NTBiZTNlMzRkM2NjODU4OTljM2RlNzIxMzZkODk0ZWNjZmJkMTUiLCJzaXplIjo0Miwib25seV9pZHMiOltdfQ==",
+    "signature": "vOuwJHud3nqE0WZ/J40/MeqqnYHnWgV2AfLEfNqC0Qq6UBlCLjCAUndBa0WZAbV24Xx1Hx8Q3C9NRdMZhLI1DA=="
+  },
+  "for_one_id": {
+    "manifest": "eyJwcm9kdWN0Ijoicm1kX25leG9uIiwidmVyc2lvbiI6IjkuMC4xIiwiZmlsZSI6InJtZG5leG9uLXNldHVwLTkuMC4xLm1zaSIsInNoYTI1NiI6ImY1MDVhOGNjNzlkMjg0MGNkM2EwMDY0NGE4NTBiZTNlMzRkM2NjODU4OTljM2RlNzIxMzZkODk0ZWNjZmJkMTUiLCJzaXplIjo0Miwib25seV9pZHMiOlsiMTIzNDU2Nzg5Il19",
+    "signature": "YZRM+IDF6bulYUzKmoN4q2tJNDxcCuGwY8bMzdbWwt4EmgUxmTAzL12i2k+B+J/2YfU584o30tggb2fOotwOBg=="
+  }
+}

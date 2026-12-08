@@ -1,0 +1,47 @@
+# arg 1:  the new package version
+#pre_install() {
+#}
+
+# arg 1:  the new package version
+post_install() {
+	# do something here
+	cp /usr/share/rmdnexon/files/rmd_nexon.service /etc/systemd/system/rmd_nexon.service
+	cp /usr/share/rmdnexon/files/rustdesk.desktop /usr/share/applications/rmdnexon.desktop
+	cp /usr/share/rmdnexon/files/rustdesk-link.desktop /usr/share/applications/rmdnexon-link.desktop
+	systemctl daemon-reload
+	systemctl enable rmd_nexon
+	systemctl start rmd_nexon
+	update-desktop-database
+}
+
+# arg 1:  the new package version
+# arg 2:  the old package version
+pre_upgrade() {
+    systemctl stop rmd_nexon || true
+}
+
+# arg 1:  the new package version
+# arg 2:  the old package version
+post_upgrade() {
+	cp /usr/share/rmdnexon/files/rmd_nexon.service /etc/systemd/system/rmd_nexon.service
+	cp /usr/share/rmdnexon/files/rustdesk.desktop /usr/share/applications/rmdnexon.desktop
+	cp /usr/share/rmdnexon/files/rustdesk-link.desktop /usr/share/applications/rmdnexon-link.desktop
+	systemctl daemon-reload
+	systemctl enable rmd_nexon
+	systemctl start rmd_nexon
+	update-desktop-database
+}
+
+# arg 1:  the old package version
+pre_remove() {
+	systemctl stop rmd_nexon || true
+	systemctl disable rmd_nexon || true
+	rm /etc/systemd/system/rmd_nexon.service || true
+}
+
+# arg 1:  the old package version
+post_remove() {
+	rm /usr/share/applications/rmdnexon.desktop || true
+	rm /usr/share/applications/rmdnexon-link.desktop || true
+	update-desktop-database
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=RMD Nexon Solutions
+NoDisplay=true
+MimeType=x-scheme-handler/rmdnexon;
+TryExec=rmd_nexon
+Exec=rmd_nexon %u
+Icon=rmdnexon
+Terminal=false
+Type=Application
+StartupNotify=false
+StartupWMClass=rmd_nexon

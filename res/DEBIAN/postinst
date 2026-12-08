@@ -1,0 +1,25 @@
+#!/bin/bash
+
+set -e
+
+if [ "$1" = configure ]; then
+
+	INITSYS=$(ls -al /proc/1/exe | awk -F' ' '{print $NF}' | awk -F'/' '{print $NF}')
+	ln -f -s /usr/share/rmdnexon/rmd_nexon /usr/bin/rmd_nexon
+
+	if [ "systemd" == "$INITSYS" ]; then
+
+		if [ -e /etc/systemd/system/rmd_nexon.service ]; then
+			rm /etc/systemd/system/rmd_nexon.service /usr/lib/systemd/system/rmd_nexon.service /usr/lib/systemd/user/rmd_nexon.service >/dev/null  2>&1
+		fi
+		mkdir -p /usr/lib/systemd/system/
+		cp /usr/share/rmdnexon/files/systemd/rmd_nexon.service /usr/lib/systemd/system/rmd_nexon.service
+		# try fix error in Ubuntu 18.04
+		if [ -e /usr/bin/pkill ]; then
+			sed -i "s|pkill|/usr/bin/pkill|g" /usr/lib/systemd/system/rmd_nexon.service
+		fi
+		systemctl daemon-reload
+		systemctl enable rmd_nexon
+		systemctl start rmd_nexon
+	fi
+fi

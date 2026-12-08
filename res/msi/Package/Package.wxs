@@ -1,0 +1,56 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+	xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
+	xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+	<?include Includes.wxi?>
+
+	<Package Name="$(var.Product)" Version="$(var.Version)" Manufacturer="$(var.Manufacturer)" Language="!(loc.ProductLanguage)" UpgradeCode="$(var.UpgradeCode)" Scope="perMachine" InstallerVersion="500">
+
+		<SummaryInformation Keywords="Installer" Description="$(var.Description)" Codepage="!(loc.SummaryCodepage)" />
+
+		<!-- Per-machine install requires elevation; avoids half-installed / wrong-user installs. -->
+		<Launch Condition="Privileged" Message="!(loc.LC_ADMIN)" />
+
+		<!--<PropertyRef Id="UpgradesFile" />-->
+
+		<PropertyRef Id="AddRemovePropertiesFile" />
+
+		<Media Id="1" Cabinet="cab1.cab" EmbedCab="yes" CompressionLevel="high" />
+		<Icon Id="AppIcon" SourceFile="Resources\icon.ico" />
+
+		<!-- User Interface -->
+		<WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
+		<ui:WixUI Id="UI_MyInstallDialog" InstallDirectory="INSTALLFOLDER_INNER" />
+		<UIRef Id="WixUI_ErrorProgressText" />
+
+		<InstallUISequence>
+			<Show Dialog="UI_AnotherAppDialog" Before="WelcomeDlg" Condition="Not installed AND APP_WINDOWS_INSTALLER=&quot;#0&quot;"/>
+		</InstallUISequence>
+
+		<MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)" Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes" />
+
+		<Feature Id="App" Level="1" AllowAdvertise="no" Display="expand" Title="!(loc.F_App)" Description="!(loc.F_App_Desc)" AllowAbsent="no">
+			<ComponentGroupRef Id="Components" />
+
+			<ComponentRef Id="Product.Registry.InstallFolder" />
+			<ComponentRef Id="Product.Registry.DefaultIcon" />
+			<ComponentRef Id="Product.Registry.CommandPlay" />
+			<ComponentRef Id="Product.Registry.URLProtocol" />
+			<ComponentRef Id="Product.Registry.Command" />
+			<ComponentRef Id="Product.Registry.UriScheme" />
+			<ComponentRef Id="Product.Registry.UninstallApp" />
+			<ComponentRef Id="App.StartMenu" />
+			<ComponentRef Id="Product.Registry.PersistedStartMenuShortcutProperties1" />
+			<ComponentRef Id="Product.Registry.PersistedStartMenuShortcutProperties0" />
+			<ComponentRef Id="Product.Registry.PersistedDesktopShortcutProperties1" />
+			<ComponentRef Id="Product.Registry.PersistedDesktopShortcutProperties0" />
+			<ComponentRef Id="Product.Registry.PersistedPrinterProperties1" />
+			<ComponentRef Id="Product.Registry.PersistedPrinterProperties0" />
+		</Feature>
+
+		<!--https://wixtoolset.org/docs/tools/wixext/wixui/#customizing-a-dialog-set-->
+		<!--$CustomBitmapsStart$-->
+		<!--$CustomBitmapsEnd$-->
+	</Package>
+</Wix>
