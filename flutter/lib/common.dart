@@ -1049,7 +1049,7 @@ void showToast(String text,
 // - Remove argument "contentPadding", no need for it, all should look the same.
 // - Remove "required" for argument "content". See simple confirm dialog "delete peer", only title and actions are used. No need to "content: SizedBox.shrink()".
 // - Make dead code alive, transform arguments "onSubmit" and "onCancel" into correspondenting buttons "ConfirmOkButton", "CancelButton".
-class CustomAlertDialog extends StatelessWidget {
+class CustomAlertDialog extends StatefulWidget {
   const CustomAlertDialog(
       {Key? key,
       this.title,
@@ -1072,11 +1072,56 @@ class CustomAlertDialog extends StatelessWidget {
   final Function()? onCancel;
 
   @override
+  State<CustomAlertDialog> createState() => _CustomAlertDialogState();
+}
+
+class _CustomAlertDialogState extends State<CustomAlertDialog> {
+  // Dialogs that are currently shown, to see whether another one holds focus.
+  static final Set<FocusScopeNode> _shownScopes = {};
+
+  // One scope node for the whole life of the dialog. A new node on every build
+  // made each rebuild request focus again. With two dialogs open (the login
+  // dialog behind the verification code dialog) every keystroke rebuilt both:
+  // the hidden dialog took focus, the front one took it back, and on desktop
+  // Flutter selects all text when a single-line field gains focus, so the next
+  // digit replaced the previous one.
+  final FocusScopeNode _scopeNode = FocusScopeNode();
+  bool _firstBuild = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _shownScopes.add(_scopeNode);
+  }
+
+  @override
+  void dispose() {
+    _shownScopes.remove(_scopeNode);
+    _scopeNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // request focus
-    FocusScopeNode scopeNode = FocusScopeNode();
+    final title = widget.title;
+    final titlePadding = widget.titlePadding;
+    final content = widget.content;
+    final actions = widget.actions;
+    final contentBoxConstraints = widget.contentBoxConstraints;
+    final onSubmit = widget.onSubmit;
+    final onCancel = widget.onCancel;
+    final scopeNode = _scopeNode;
+    // request focus: always when the dialog is shown, on a rebuild only when
+    // no other dialog holds the focus
+    final firstBuild = _firstBuild;
+    _firstBuild = false;
     Future.delayed(Duration.zero, () {
-      if (!scopeNode.hasFocus) scopeNode.requestFocus();
+      if (!mounted || scopeNode.hasFocus) return;
+      if (!firstBuild &&
+          _shownScopes.any((s) => s != scopeNode && s.hasFocus)) {
+        return;
+      }
+      scopeNode.requestFocus();
     });
     bool tabTapped = false;
     if (isAndroid) gFFI.invokeMethod("enable_soft_keyboard", true);
@@ -1094,7 +1139,7 @@ class CustomAlertDialog extends StatelessWidget {
             onSubmit != null &&
             (key.logicalKey == LogicalKeyboardKey.enter ||
                 key.logicalKey == LogicalKeyboardKey.numpadEnter)) {
-          if (key is RawKeyDownEvent) onSubmit?.call();
+          if (key is RawKeyDownEvent) onSubmit();
           return KeyEventResult.handled;
         } else if (key.logicalKey == LogicalKeyboardKey.tab) {
           if (key is RawKeyDownEvent) {

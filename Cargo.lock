@@ -7150,7 +7150,7 @@ dependencies = [
 
 [[package]]
 name = "rmd_nexon"
-version = "1.4.18"
+version = "1.4.19"
 dependencies = [
  "android-wakelock",
  "android_logger",

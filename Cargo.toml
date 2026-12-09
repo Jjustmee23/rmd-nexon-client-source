@@ -1,6 +1,6 @@
 [package]
 name = "rmd_nexon"
-version = "1.4.18"
+version = "1.4.19"
 authors = ["Nexon Solutions <info@nexonsolutions.be>"]
 edition = "2021"
 build= "build.rs"
